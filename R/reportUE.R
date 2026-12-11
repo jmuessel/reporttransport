@@ -4,14 +4,12 @@
 #' Useful energy is the part of FE that is transformed into motion energy ("work of the wheel", thrust/towing power for aircraft/ships). 
 #' UE = FE * efficiency factor, with efficiency factors per mode and carrier
 #'
-#' @details The factors are central values from engineering literature (see references), one per
-#' decision-tree node and carrier, for all regions. A node is looked up in subsectorL3, then subsectorL2,
-#' then subsectorL1, so every vehicle type below a node gets the node's factor. The comment of each factor
-#' gives its label and references: "literature" means the value is taken from the references,
-#' "assumption" that it is transferred from another mode or placed within a published range.
+#' @details The factors are mean literature vales (see references), one per
+#' logit node and carrier, for ALL regions. A node is looked up in subsectorL3, then L2, followed by L1,
+#' so every vehicle type below a node gets the node's factor. The comment "assumption" means that it is 
+#' transferred from another mode but that no explicit literature value is available. 
 #' Hybrid electric vehicles are split into liquids and electricity in \code{reportFinalEnergy()}; each
-#' part gets the factor of its carrier. Walking and cycling convert no final energy (their factor would
-#' be 1) and their final energy is zero, so they are not reported.
+#' part gets the factor of its carrier. Walking and cycling factors are set to 1 as they dont consume FE.
 #'
 #' @param FEdemand Final energy demand on fleet level, with the decision-tree columns
 #' @param helpers List with helpers
@@ -79,7 +77,7 @@
 #'
 #' US DOE and US EPA (n.d.): Where the energy goes: electric cars. fueleconomy.gov.
 #' \url{https://www.fueleconomy.gov/feg/atv-ev.shtml}
-#' @author Johanna Hoppe
+#' @author Johanna Hoppe, Jarusch Muessel
 #' @import data.table
 #' @export
 # nolint end
