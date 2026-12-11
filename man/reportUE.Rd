@@ -2,12 +2,12 @@
 % Please edit documentation in R/reportUE.R
 \name{reportUE}
 \alias{reportUE}
-\title{Report variables in relation to the vehicle fleet.}
+\title{Report useful energy}
 \usage{
 reportUE(FEdemand, helpers)
 }
 \arguments{
-\item{FEdemand}{Finale energy demand}
+\item{FEdemand}{Final energy demand on fleet level}
 
 \item{helpers}{List with helpers}
 }
@@ -15,8 +15,80 @@ reportUE(FEdemand, helpers)
 Useful energy demand
 }
 \description{
-Report variables in relation to the vehicle fleet.
+Useful energy is the part of FE that is transformed into motion energy ("work of the wheel", thrust/towing power for aircraft/ships). 
+UE = FE * efficiency factor, with efficiency factors per mode and carrier
+}
+\details{
+The factors are mean literature vales (see references), one per
+logit node and carrier, for ALL regions. A node is looked up in subsectorL3, then L2, followed by L1,
+so every vehicle type below a node gets the node's factor. The comment "assumption" means that it is 
+transferred from another mode but that no explicit literature value is available. 
+Hybrid electric vehicles are split into liquids and electricity in \code{reportFinalEnergy()}; each
+part gets the factor of its carrier. Walking and cycling factors are set to 1 as they dont consume FE.
+}
+\references{
+Akay, M.E., Ustaoglu, A. (2022): Energetic, exergetic, and environmental evaluation of railway
+transportation by diesel and electric locomotives. Environmental Progress & Sustainable Energy.
+\doi{10.1002/ep.13804}
+
+Aygün, H., Turan, Ö. (2019): Entropy, energy and exergy for measuring PW4000 turbofan sustainability.
+International Journal of Turbo & Jet-Engines. \doi{10.1515/tjj-2018-0050}
+
+Basma, H., Beys, Y., Rodríguez, F. (2021): Battery electric tractor-trailers in the European Union:
+A vehicle technology analysis. Working Paper 2021-29, International Council on Clean Transportation.
+\url{https://theicct.org/publications/eu-tractor-trailers-analysis-aug21}
+
+Brockway, P.E., Kuperus Heun, M., Marshall, Z., Aramendia, E., Steenwyk, P., Relph, T.,
+Widjanarko, M., Kim, J., Sainju, A., Irtube, J. (2024): A country-level primary-final-useful (CL-PFU)
+energy and exergy database: overview of its construction and 1971-2020 world-level efficiency results.
+Environmental Research: Energy 1, 025005. \doi{10.1088/2753-3751/ad4e39}
+
+Faber, J., Hanayama, S., Zhang, S., Pereda, P., Comer, B., Hauerhof, E., Schim van der Loeff, W.,
+Smith, T., Zhang, Y., Kosaka, H., Adachi, M., Bonello, J.-M., Galbraith, C., Gong, Z., Hirata, K.,
+Hummels, D., Kleijn, A., Lee, D.S., Liu, Y., Lucchesi, A., Mao, X., Muraoka, E., Osipova, L.,
+Qian, H., Rutherford, D., Suárez de la Fuente, S., Yuan, H., Velandia Perico, C., Wu, L., Sun, D.,
+Yoo, D.-H., Xing, H. (2020): Fourth IMO GHG Study 2020. Full report. International Maritime
+Organization, London. Table 19 and Equation (10), p. 71.
+\url{https://www.imo.org/en/ourwork/Environment/Pages/Fourth-IMO-Greenhouse-Gas-Study-2020.aspx}
+
+Hoffrichter, A., Miller, A.R., Hillmansen, S., Roberts, C. (2012): Well-to-wheel analysis for
+electric, diesel and hydrogen traction for railways. Transportation Research Part D 17, 28-34.
+\doi{10.1016/j.trd.2011.09.002}
+
+IEA (2026): Why 'useful energy' is key to understanding global energy trends. Commentary,
+30 November 2026. International Energy Agency, Paris.
+\url{https://www.iea.org/commentaries/why-useful-energy-is-key-to-understanding-global-energy-trends}
+
+MAN Energy Solutions (2018): Basic principles of ship propulsion. Publication 5510-0004-04,
+Copenhagen. Chapter 2.
+\url{https://man-es.com/docs/default-source/document-sync-archive/basic-principles-of-ship-propulsion-eng.pdf}
+
+Marlok, H., Mertens, J., Bucher, M., Irmler, K., Brümmer, R. (2019): eWHR box approach: from component
+development to system testing in the real world and synergies with future drive train. In:
+Heavy-Duty-, On- und Off-Highway-Motoren 2018. Springer Vieweg, Wiesbaden.
+\doi{10.1007/978-3-658-25889-4_23}
+
+Petit, O., Xisto, C., Zhao, X., Grönstedt, T. (2016): An outlook for radical aero engine intercooler
+concepts. ASME Turbo Expo 2016, GT2016-57920. \doi{10.1115/GT2016-57920}
+
+Ragon, P.-L. (2025): Real-world use cases for zero-emission trucks: heavy tractor-trailers for goods
+transport in the European Union. International Council on Clean Transportation.
+\url{https://theicct.org/publication/rw-use-cases-for-zet-heavy-tractor-trailers-for-goods-transport-in-the-eu-aug25/}
+
+Rosenow, J., Eyre, N., Rissman, J., Mayfield, K.K., Goldstein, H.M., Ammar, Z., Bruce-Lockhart, C.
+(2026): The primary energy fallacy in energy transitions. npj Clean Energy 2, 38.
+\doi{10.1038/s44406-026-00055-3}
+
+US DOE, Vehicle Technologies Office (2024): FOTW #1360: A typical EV is 87\%-91\% efficient compared
+to 30\% for a conventional gasoline vehicle.
+\url{https://www.energy.gov/eere/vehicles/articles/fotw-1360-sept-16-2024-typical-ev-87-91-efficient-compared-30-conventional}
+
+US DOE and US EPA (n.d.): Where the energy goes: gasoline vehicles. fueleconomy.gov.
+\url{https://www.fueleconomy.gov/feg/atv.shtml}
+
+US DOE and US EPA (n.d.): Where the energy goes: electric cars. fueleconomy.gov.
+\url{https://www.fueleconomy.gov/feg/atv-ev.shtml}
 }
 \author{
-Johanna Hoppe
+Johanna Hoppe, Jarusch Muessel
 }
